@@ -23,7 +23,7 @@ html,body{margin:0;height:100%;background:#1d120c;overflow:hidden;overscroll-beh
 <script>
 (function(){
 'use strict';
-var VER='v7';var updateReady=false;var W=360,H=640;
+var VER='v8';var updateReady=false;var W=360,H=640;
 var cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
 var sc=1,ox=0,oy=0,dpr=1;
 function resize(){
@@ -185,7 +185,8 @@ CFG.pat=n(c.pat,0.5,2,1);CFG.spawn=n(c.spawn,0.5,2,1);CFG.per=Math.round(n(c.per
 if(c.items&&c.items.length){var it=MENU0.filter(function(x){return c.items.indexOf(x)>=0});if(it.length){CFG.items=it;MENU.length=0;it.forEach(function(x){MENU.push(x)});}}
 if(c.notice){CFG.notice={en:String(c.notice.en||'').slice(0,60),ar:String(c.notice.ar||'').slice(0,60)};}}catch(e){}}
 var MENU0=MENU.slice();
-try{fetch('config.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(applyCfg).catch(function(){});}catch(e){}
+var CFG_API='https://mk-config.alsakr1126.workers.dev';
+try{fetch(CFG_API+'/config',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){applyCfg(c);try{localStorage.setItem('mk_cfg',JSON.stringify(c))}catch(e){}}).catch(function(){try{applyCfg(JSON.parse(localStorage.getItem('mk_cfg')||'null'))}catch(e){}});}catch(e){}
 
 /* ---------- static background (cached) ---------- */
 var bg=document.createElement('canvas');
